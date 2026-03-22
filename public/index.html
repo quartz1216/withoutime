@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Withoutime - AI IME</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Withoutime</h1>
+        <p class="description">
+            ローマ字で入力し、<code>.</code> (ピリオド) を入力すると、AIが自然な日本語に変換します。<br>
+            <code>\</code> (バックスラッシュ) でStrictモードを切り替えます。
+        </p>
+
+        <div class="display-area">
+            <div id="converted-text"></div>
+            <span id="current-typing" class="typing"></span><span class="cursor">|</span>
+        </div>
+
+        <div class="status-bar">
+            <span id="mode-indicator" class="mode-normal">Normal Mode (Romaji)</span>
+            <span id="loading-indicator" class="hidden">変換中...</span>
+        </div>
+
+        <!-- Hidden input to capture keystrokes on mobile or if needed, though we will intercept global keydown -->
+        <input type="text" id="hidden-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" autofocus>
+    </div>
+
+    <!-- Wanakana for local Romaji to Hiragana conversion -->
+    <script src="https://unpkg.com/wanakana"></script>
+    <script src="script.js"></script>
+</body>
+</html>
